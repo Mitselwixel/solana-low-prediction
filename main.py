@@ -21,6 +21,8 @@ def main() -> int:
         raise SystemExit(f"prediction must be 1-180 chars, got {len(text)}")
     if "\n" in text or "\r" in text:
         raise SystemExit("prediction must be one line")
+    if not text.startswith("$54.80:"):
+        raise SystemExit("prediction must lead with the called low")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(text, encoding="utf-8")
